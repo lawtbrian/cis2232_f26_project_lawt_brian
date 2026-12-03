@@ -42,6 +42,8 @@
 
 <body>
 
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
 <h1>Auto Track - Vehicle Search Report</h1>
 
 <form th:action="@{/reports/search/results}"

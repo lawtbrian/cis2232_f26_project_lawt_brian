@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+    Project: Auto Track - Vehicle Cost & Maintenance Manager
+    Course: CIS-2232
+    Sprint: 3 Correction
+    File: details.html
+    Author: Brian Lawt
+    Date: December 3, 2026
+
+    Purpose:
+    Displays saved vehicle information and calculation
+    results after adding or editing a vehicle.
+-->
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto Track - Vehicle Details</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 25px;
+      background-color: white;
+      border-radius: 8px;
+    }
+
+    h1, h2 {
+      color: #142d4e;
+    }
+
+    .success {
+      background-color: #e5f5e9;
+      color: #216b35;
+      padding: 15px;
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: #142d4e;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f4f6f9;
+    }
+
+    .result {
+      font-weight: bold;
+      background-color: #e5edf7;
+    }
+
+    .positive {
+      color: #216b35;
+    }
+
+    .negative {
+      color: #b3261e;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: #142d4e;
+      color: white;
+      padding: 10px 15px;
+      margin: 5px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .button:hover {
+      background-color: #24476e;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<main>
+
+  <h1>Vehicle Details</h1>
+
+  <p class="success"
+     role="status"
+     th:if="${message != null}"
+     th:text="${message}">
+  </p>
+
+  <h2 th:text="${vehicle.year + ' ' + vehicle.make + ' ' + vehicle.model}">
+    Vehicle
+  </h2>
+
+  <table>
+    <tr>
+      <th>Vehicle Information</th>
+      <th>Details</th>
+    </tr>
+
+    <tr>
+      <td>Vehicle ID</td>
+      <td th:text="${vehicle.vehicleId}"></td>
+    </tr>
+
+    <tr>
+      <td>Make</td>
+      <td th:text="${vehicle.make}"></td>
+    </tr>
+
+    <tr>
+      <td>Model</td>
+      <td th:text="${vehicle.model}"></td>
+    </tr>
+
+    <tr>
+      <td>Year</td>
+      <td th:text="${vehicle.year}"></td>
+    </tr>
+
+    <tr>
+      <td>Mileage</td>
+      <td th:text="${vehicle.mileage}"></td>
+    </tr>
+
+    <tr>
+      <td>Ownership Count</td>
+      <td th:text="${vehicle.ownershipCount}"></td>
+    </tr>
+
+    <tr>
+      <td>Inspection Status</td>
+      <td th:text="${vehicle.inspectionStatus ? 'Passed' : 'Not Passed'}"></td>
+    </tr>
+
+    <tr>
+      <td>Accident Claim Amount</td>
+      <td th:text="${'$' + #numbers.formatDecimal(vehicle.accidentClaimAmount, 1, 'COMMA', 2, 'POINT')}"></td>
+    </tr>
+
+  </table>
+
+  <h2>Calculation Results</h2>
+
+  <table>
+
+    <tr>
+      <th>Cost Information</th>
+      <th>Amount</th>
+    </tr>
+
+    <tr>
+      <td>Asking Price</td>
+      <td th:text="${'$' + #numbers.formatDecimal(vehicle.askingPrice, 1, 'COMMA', 2, 'POINT')}"></td>
+    </tr>
+
+    <tr>
+      <td>Estimated Repairs</td>
+      <td th:text="${'$' + #numbers.formatDecimal(vehicle.estimatedRepairs, 1, 'COMMA', 2, 'POINT')}"></td>
+    </tr>
+
+    <tr>
+      <td>Other Costs</td>
+      <td th:text="${'$' + #numbers.formatDecimal(vehicle.otherCosts, 1, 'COMMA', 2, 'POINT')}"></td>
+    </tr>
+
+    <tr class="result">
+      <td>Total Estimated Cost</td>
+      <td th:text="${'$' + #numbers.formatDecimal(totalEstimatedCost, 1, 'COMMA', 2, 'POINT')}"></td>
+    </tr>
+
+    <tr>
+      <td>Market Value</td>
+      <td th:text="${'$' + #numbers.formatDecimal(vehicle.marketValue, 1, 'COMMA', 2, 'POINT')}"></td>
+    </tr>
+
+    <tr class="result">
+      <td>Potential Difference</td>
+
+      <td th:classappend="${potentialDifference >= 0 ? 'positive' : 'negative'}"
+          th:text="${'$' + #numbers.formatDecimal(potentialDifference, 1, 'COMMA', 2, 'POINT')}">
+      </td>
+    </tr>
+
+  </table>
+
+  <p>
+    <strong>Total Estimated Cost:</strong>
+    Asking Price + Estimated Repairs + Other Costs
+  </p>
+
+  <p>
+    <strong>Potential Difference:</strong>
+    Market Value - Total Estimated Cost
+  </p>
+
+  <a class="button" th:href="@{/vehicles}">
+    Back to Vehicle List
+  </a>
+
+  <a class="button"
+     th:href="@{/vehicles/edit/{id}(id=${vehicle.vehicleId})}">
+    Edit Vehicle
+  </a>
+
+  <a class="button" th:href="@{/vehicles/add}">
+    Add Another Vehicle
+  </a>
+
+</main>
+
+</body>
+</html>

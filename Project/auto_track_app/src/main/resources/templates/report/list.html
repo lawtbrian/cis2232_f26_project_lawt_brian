@@ -1,44 +1,99 @@
 <!DOCTYPE html>
+<!--
+    Project: Auto Track - Vehicle Cost & Maintenance Manager
+    Course: CIS-2232
+    Sprint: 2 Correction
+    File: list.html
+    Author: Brian Lawt
+    Date: December 3, 2026
 
-<!--Thanks to Ferhad, Francisco, and Carter from grad 2022 for the styling on this page.-->
+    Purpose:
+    Provides access to the Auto Track vehicle reports.
+-->
 
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="fragments/head :: head">
-        <title id="pageTitle" th:text="${session.title}">Reports</title>
-    </head>
-    <body>
-        <style scoped="scoped">th,tr,td{
-                text-align:left!important
-            }
-            td{
-                padding:0!important
-            }
-            tr th{
-                line-height:1;
-                padding-bottom:8px
-            }
-            tr:nth-child(even){
-                background-color: #FFF
-            }
-            .a{
-                padding:0 32px 0 0
-            }</style>
-        <!--^This is illegal. However, th:replace doesn't allow custom styling. This CSS is needed.^-->
-        <nav th:replace="fragments/navHeader :: navbar"></nav>
-        <div class="container has-text-centered">
-            <h2 class="title is-2" style="margin-bottom:-10px!important">Reports</h2>
-            <br></br>
-            <table class="wbb centered" style="padding:0!important;display:inline-block!important">
-                <tr>
-                    <td><a th:href="@{/report/squash/name}" th:text="#{label.report.athlete.assessor.report}" >Placeholder report 1</a></td>
-                    <td></td>
-                </tr><!-- comment -->
-                <tr>
-                    <td><a th:href="@{/report/squash/score}"th:text="#{label.report.score.range}" >Placeholder report 2</a></td>
-                    <td></td>
-                </tr><!-- comment -->
-            </table>
-        </div>
-        <footer th:replace="fragments/footer :: footer"></footer>
-    </body>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Auto Track - Reports</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        h1, h2 {
+            color: #142d4e;
+        }
+
+        .report-card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #142d4e;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<main>
+
+    <h1>Auto Track - Reports</h1>
+
+    <div class="report-card">
+
+        <h2>Vehicle Search Report</h2>
+
+        <p>
+            Search for vehicles by make or model and
+            display their vehicle and cost information.
+        </p>
+
+        <a class="button" th:href="@{/reports/search}">
+            Open Vehicle Search Report
+        </a>
+
+    </div>
+
+    <div class="report-card">
+
+        <h2>Vehicle Cost Comparison Report</h2>
+
+        <p>
+            Compare the total estimated cost of vehicles
+            against their market values.
+        </p>
+
+        <a class="button" th:href="@{/reports/comparison}">
+            Open Vehicle Cost Comparison Report
+        </a>
+
+    </div>
+
+    <a class="button" th:href="@{/}">
+        Back to Home
+    </a>
+
+</main>
+
+</body>
 </html>

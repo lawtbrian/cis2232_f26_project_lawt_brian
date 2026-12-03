@@ -41,20 +41,93 @@
     }
 
     .chart {
+      display: flex;
+      overflow-x: auto;
       margin-top: 30px;
+      padding: 20px 10px;
+    }
+
+    .chart-axis {
+      position: relative;
+      flex: 0 0 95px;
+      height: 300px;
+      border-right: 2px solid #888;
+      box-sizing: border-box;
+    }
+
+    .axis-label {
+      position: absolute;
+      right: 10px;
+      transform: translateY(50%);
+      font-size: 13px;
+      color: #444;
+    }
+
+    .chart-plot {
+      position: relative;
+      display: flex;
+      flex: 1;
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .chart-plot::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 300px;
+      background: repeating-linear-gradient(
+              to bottom,
+              #d5dbe3 0,
+              #d5dbe3 1px,
+              transparent 1px,
+              transparent 75px
+      );
+      box-shadow: inset 0 -2px #888;
+      pointer-events: none;
     }
 
     .chart-row {
-      margin-bottom: 24px;
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 15px;
+      height: 300px;
     }
 
     .bar {
-      height: 24px;
-      margin: 5px 0;
-      color: white;
-      padding-left: 8px;
-      line-height: 24px;
-      box-sizing: border-box;
+      width: 60px;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .legend-color {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin-right: 5px;
+    }
+
+    .total-cost {
+      background-color: #142D4E;
+    }
+
+    .market-value {
+      background-color: #388E8E;
     }
 
     .total-cost {
@@ -68,6 +141,8 @@
 </head>
 
 <body>
+
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
 
 <h1>Auto Track - Vehicle Cost Comparison Report</h1>
 
@@ -109,21 +184,63 @@
 
   <h2>Cost Comparison Chart</h2>
 
-  <div class="chart">
-    <div class="chart-row" th:each="vehicle : ${vehicles}">
-      <h3 th:text="${vehicle[1] + ' ' + vehicle[2] + ' ' + vehicle[3]}"></h3>
+  <div class="chart-legend">
+    <span>
+        <span class="legend-color total-cost"></span>
+        Total Estimated Cost
+    </span>
 
-      <div class="bar total-cost"
-           th:style="|width: ${T(java.lang.Double).parseDouble(vehicle[8]) / chartMax * 100}%|">
-        Total Cost
-      </div>
-
-      <div class="bar market-value"
-           th:style="|width: ${T(java.lang.Double).parseDouble(vehicle[9]) / chartMax * 100}%|">
+    <span>
+        <span class="legend-color market-value"></span>
         Market Value
-      </div>
-    </div>
+    </span>
   </div>
+
+  <div class="chart">
+
+    <div class="chart-axis">
+
+        <span class="axis-label"
+              th:each="tick : ${#numbers.sequence(0, 4)}"
+              th:style="${'bottom: ' + (tick * 25) + '%'}"
+              th:text="${'$' + #numbers.formatDecimal(chartMax * tick / 4.0, 1, 'COMMA', 0, 'POINT')}">
+        </span>
+
+    </div>
+
+    <div class="chart-plot">
+
+      <div class="chart-row" th:each="vehicle : ${vehicles}">
+
+        <div class="chart-bars">
+
+          <div class="bar total-cost"
+               th:style="${'height: ' + (T(java.lang.Double).parseDouble(vehicle[8]) / chartMax * 100) + '%'}"
+               th:title="${'Total Estimated Cost: $' + vehicle[8]}">
+          </div>
+
+          <div class="bar market-value"
+               th:style="${'height: ' + (T(java.lang.Double).parseDouble(vehicle[9]) / chartMax * 100) + '%'}"
+               th:title="${'Market Value: $' + vehicle[9]}">
+          </div>
+
+        </div>
+
+        <h3 th:text="${vehicle[1] + ' ' + vehicle[2] + ' ' + vehicle[3]}"></h3>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <p style="text-align: center; font-weight: bold;">
+    Vehicles
+  </p>
+
+
+
+
 </div>
 
 </body>

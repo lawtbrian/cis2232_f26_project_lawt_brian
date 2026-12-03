@@ -1,65 +1,40 @@
 package ca.hccis.squash.controllers;
 
-import ca.hccis.squash.jpa.entity.SkillsAssessmentSquashTechnical;
-import org.springframework.ui.Model;
-import ca.hccis.squash.repositories.CodeValueRepository;
-import ca.hccis.squash.repositories.SkillsAssessmentSquashTechnicalRepository;
 import ca.hccis.squash.util.CisUtility;
-
 import jakarta.servlet.http.HttpSession;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
-
 /**
- * Base controller which control general functionality in the app.
+ * Project: Auto Track - Vehicle Cost & Maintenance Manager
+ * Course: CIS-2232
+ * File: BaseController.java
+ * Author: Brian Lawt
+ * Date: December 3, 2026
  *
- * @since 20220624
- * @author BJM
+ * Purpose:
+ * Controls navigation to the homepage and about page.
+ * Updated from the original BJM application template.
  */
 @Controller
 public class BaseController {
 
-    private final CodeValueRepository _cvr;
-    private final SkillsAssessmentSquashTechnicalRepository _sastr;
-
-    @Autowired
-    public BaseController(SkillsAssessmentSquashTechnicalRepository sastr, CodeValueRepository cvr) {
-        _sastr = sastr;
-        _cvr = cvr;
-    }
-
     /**
-     * Send the user to the welcome view
-     *
-     * @since 20220624
-     * @author BJM
+     * Displays the Auto Track homepage.
      */
     @RequestMapping("/")
-    public String home(HttpSession session, Model model) {
+    public String home(HttpSession session) {
 
+        String currentDate =
+                CisUtility.getCurrentDate("yyyy-MM-dd");
 
-        //BJM 20200602 Issue#1 Set the current date in the session
-        String currentDate = CisUtility.getCurrentDate("yyyy-MM-dd");
         session.setAttribute("currentDate", currentDate);
-
-        //BusPassBO.setBusPassTypes(_cvr, session);
-        ArrayList<SkillsAssessmentSquashTechnical> assessments = new ArrayList();
-        _sastr.findAll().forEach(assessments::add);
-        assessments.sort((a, b) -> a.getTechnicalScore().compareTo(b.getTechnicalScore()));
-        model.addAttribute("assessments", assessments);
 
         return "index";
     }
 
     /**
-     * Send the user to the about view.
-     *
-     * @since 20220624
-     * @author BJM
+     * Displays the about page.
      */
     @RequestMapping("/about")
     public String about() {
