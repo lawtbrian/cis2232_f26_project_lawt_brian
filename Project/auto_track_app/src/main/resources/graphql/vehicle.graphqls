@@ -1,0 +1,50 @@
+# Project: Auto Track - Vehicle Cost & Maintenance Manager
+# Course: CIS-2232
+# Sprint: 4 - Web Service API
+# File: vehicle.graphqls
+# Author: Brian Lawt
+# Date: December 3, 2026
+#
+# Purpose:
+# Defines vehicle types, input fields, queries
+# and mutations for the Auto Track GraphQL API.
+
+type Vehicle {
+    vehicleId: Int
+    make: String
+    model: String
+    year: Int
+    mileage: Float
+    askingPrice: Float
+    marketValue: Float
+    accidentClaimAmount: Float
+    estimatedRepairs: Float
+    ownershipCount: Int
+    inspectionStatus: Boolean
+    otherCosts: Float
+    totalEstimatedCost: Float
+    potentialDifference: Float
+}
+
+input VehicleInput {
+    make: String!
+    model: String!
+    year: Int!
+    mileage: Float!
+    askingPrice: Float!
+    marketValue: Float!
+    accidentClaimAmount: Float
+    estimatedRepairs: Float!
+    ownershipCount: Int!
+    inspectionStatus: Boolean!
+    otherCosts: Float!
+}
+
+extend type Query {
+    vehicles: [Vehicle!]!
+    vehicleById(id: Int!): Vehicle
+}
+
+extend type Mutation {
+    createVehicle(input: VehicleInput!): Vehicle!
+}
