@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+    Project: Auto Track - Vehicle Cost & Maintenance Manager
+    Course: CIS-2232
+    Sprint: 2 Correction
+    File: list.html
+    Author: Brian Lawt
+    Date: December 3, 2026
+
+    Purpose:
+    Provides access to the Auto Track vehicle reports.
+-->
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Auto Track - Reports</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        h1, h2 {
+            color: #142d4e;
+        }
+
+        .report-card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #142d4e;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<main>
+
+    <h1>Auto Track - Reports</h1>
+
+    <div class="report-card">
+
+        <h2>Vehicle Search Report</h2>
+
+        <p>
+            Search for vehicles by make or model and
+            display their vehicle and cost information.
+        </p>
+
+        <a class="button" th:href="@{/reports/search}">
+            Open Vehicle Search Report
+        </a>
+
+    </div>
+
+    <div class="report-card">
+
+        <h2>Vehicle Cost Comparison Report</h2>
+
+        <p>
+            Compare the total estimated cost of vehicles
+            against their market values.
+        </p>
+
+        <a class="button" th:href="@{/reports/comparison}">
+            Open Vehicle Cost Comparison Report
+        </a>
+
+    </div>
+
+    <a class="button" th:href="@{/}">
+        Back to Home
+    </a>
+
+</main>
+
+</body>
+</html>

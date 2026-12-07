@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<!--
+    Project: Auto Track - Vehicle Cost & Maintenance Manager
+    Course: CIS-2232
+    Assignment: 4 - External API Integration
+    File: search.html
+    Author: Brian Lawt
+    Date: December 7, 2026
+
+    Purpose:
+    Allows users to search for vehicle safety recalls
+    using the external NHTSA API and displays the
+    processed JSON results.
+-->
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Track - Vehicle Recall Lookup</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+    }
+
+    header {
+      background-color: #142d4e;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      padding: 30px;
+    }
+
+    h2, h3 {
+      color: #142d4e;
+    }
+
+    .search-form {
+      background-color: white;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      border: 1px solid #ddd;
+    }
+
+    .form-group {
+      display: inline-block;
+      margin-right: 20px;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: #142d4e;
+      color: white;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background-color: #234875;
+    }
+
+    .error {
+      background-color: #fdecea;
+      color: #b3261e;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      background-color: #e8f0fe;
+      color: #142d4e;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .recall-card {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-left: 5px solid #142d4e;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .warning {
+      background-color: #fdecea;
+      color: #b3261e;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .source {
+      color: #666;
+      font-size: 14px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<header>
+  <h1>Auto Track</h1>
+  <p>Vehicle Cost &amp; Maintenance Manager</p>
+</header>
+
+<main>
+
+  <h2>Vehicle Recall Lookup</h2>
+
+  <p>
+    Search for vehicle safety recalls by entering
+    the make, model and year of a vehicle.
+  </p>
+
+  <!-- Vehicle recall search form -->
+  <form class="search-form"
+        th:action="@{/recalls/search}"
+        method="get">
+
+    <div class="form-group">
+      <label for="make">Make</label>
+
+      <input type="text"
+             id="make"
+             name="make"
+             placeholder="e.g. Honda"
+             th:value="${make}">
+    </div>
+
+    <div class="form-group">
+      <label for="vehicleModel">Model</label>
+
+      <input type="text"
+             id="vehicleModel"
+             name="vehicleModel"
+             placeholder="e.g. Civic"
+             th:value="${vehicleModel}">
+    </div>
+
+    <div class="form-group">
+      <label for="year">Year</label>
+
+      <input type="text"
+             id="year"
+             name="year"
+             placeholder="e.g. 2018"
+             th:value="${year}">
+    </div>
+
+    <button type="submit" class="button">
+      Search Recalls
+    </button>
+
+    <a class="button" th:href="@{/recalls}">
+      Clear
+    </a>
+
+  </form>
+
+  <!-- Display validation and connection errors -->
+  <div class="error"
+       th:if="${error != null}"
+       th:text="${error}">
+  </div>
+
+  <!-- Display message when no recalls are found -->
+  <div class="message"
+       th:if="${message != null}"
+       th:text="${message}">
+  </div>
+
+  <!-- Display the processed API response -->
+  <section th:if="${response != null}">
+
+    <h2>Recall Results</h2>
+
+    <p>
+      <strong>Vehicle:</strong>
+
+      <span th:text="${year + ' ' + make + ' ' + vehicleModel}">
+            </span>
+    </p>
+
+    <p>
+      <strong>Total Recalls Found:</strong>
+      <span th:text="${response.count}"></span>
+    </p>
+
+    <p>
+      <strong>API Message:</strong>
+      <span th:text="${response.message}"></span>
+    </p>
+
+    <!-- Loop through every recall returned by the API -->
+    <div class="recall-card"
+         th:each="recall, status : ${response.results}">
+
+      <h3 th:text="${'Recall ' + status.count
+                + ' - ' + recall.campaignNumber}">
+      </h3>
+
+      <p>
+        <strong>Manufacturer:</strong>
+        <span th:text="${recall.manufacturer}"></span>
+      </p>
+
+      <p>
+        <strong>Vehicle:</strong>
+
+        <span th:text="${recall.modelYear + ' '
+                    + recall.make + ' ' + recall.model}">
+                </span>
+      </p>
+
+      <p>
+        <strong>Campaign Number:</strong>
+        <span th:text="${recall.campaignNumber}"></span>
+      </p>
+
+      <p>
+        <strong>Report Received Date:</strong>
+        <span th:text="${recall.reportReceivedDate}"></span>
+      </p>
+
+      <p>
+        <strong>Affected Component:</strong>
+        <span th:text="${recall.component}"></span>
+      </p>
+
+      <p>
+        <strong>Summary:</strong>
+        <span th:text="${recall.summary}"></span>
+      </p>
+
+      <p>
+        <strong>Consequence:</strong>
+        <span th:text="${recall.consequence}"></span>
+      </p>
+
+      <p>
+        <strong>Remedy:</strong>
+        <span th:text="${recall.remedy}"></span>
+      </p>
+
+      <p>
+        <strong>Additional Notes:</strong>
+
+        <span th:text="${#strings.isEmpty(recall.notes)
+                    ? 'No additional notes available.'
+                    : recall.notes}">
+                </span>
+      </p>
+
+      <p>
+        <strong>Do Not Drive Warning:</strong>
+
+        <span th:text="${recall.parkIt
+                    ? 'Yes' : 'Not indicated'}">
+                </span>
+      </p>
+
+      <p>
+        <strong>Park Outside Warning:</strong>
+
+        <span th:text="${recall.parkOutSide
+                    ? 'Yes' : 'Not indicated'}">
+                </span>
+      </p>
+
+      <p>
+        <strong>Over-the-Air Update:</strong>
+
+        <span th:text="${recall.overTheAirUpdate
+                    ? 'Yes' : 'Not indicated'}">
+                </span>
+      </p>
+
+      <p class="warning" th:if="${recall.parkIt}">
+        Safety Warning: Do not drive this vehicle
+        if it is affected by this recall.
+      </p>
+
+      <p class="warning" th:if="${recall.parkOutSide}">
+        Safety Warning: Park affected vehicles outside.
+      </p>
+
+    </div>
+
+  </section>
+
+  <p class="source">
+    Data provided by the National Highway Traffic
+    Safety Administration (NHTSA).
+
+    <a href="https://www.nhtsa.gov/recalls"
+       target="_blank"
+       rel="noopener noreferrer">
+      Official NHTSA Website
+    </a>
+  </p>
+
+  <p class="source">
+    Results are based on United States recall data.
+    A make, model and year search does not confirm
+    whether an individual vehicle is affected or
+    whether a recall repair has been completed.
+  </p>
+
+</main>
+
+</body>
+</html>

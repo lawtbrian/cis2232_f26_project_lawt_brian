@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Track - Vehicle Cost Comparison</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+
+    h1 {
+      color: #142D4E;
+    }
+
+    button {
+      background-color: #142D4E;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #142D4E;
+      color: white;
+    }
+
+    .chart {
+      display: flex;
+      overflow-x: auto;
+      margin-top: 30px;
+      padding: 20px 10px;
+    }
+
+    .chart-axis {
+      position: relative;
+      flex: 0 0 95px;
+      height: 300px;
+      border-right: 2px solid #888;
+      box-sizing: border-box;
+    }
+
+    .axis-label {
+      position: absolute;
+      right: 10px;
+      transform: translateY(50%);
+      font-size: 13px;
+      color: #444;
+    }
+
+    .chart-plot {
+      position: relative;
+      display: flex;
+      flex: 1;
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .chart-plot::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 300px;
+      background: repeating-linear-gradient(
+              to bottom,
+              #d5dbe3 0,
+              #d5dbe3 1px,
+              transparent 1px,
+              transparent 75px
+      );
+      box-shadow: inset 0 -2px #888;
+      pointer-events: none;
+    }
+
+    .chart-row {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 15px;
+      height: 300px;
+    }
+
+    .bar {
+      width: 60px;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .legend-color {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin-right: 5px;
+    }
+
+    .total-cost {
+      background-color: #142D4E;
+    }
+
+    .market-value {
+      background-color: #388E8E;
+    }
+
+    .total-cost {
+      background-color: #142D4E;
+    }
+
+    .market-value {
+      background-color: #388E8E;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<h1>Auto Track - Vehicle Cost Comparison Report</h1>
+
+<form th:action="@{/reports/comparison/results}" method="get">
+  <label for="searchText">Vehicle Make or Model:</label>
+  <input type="text" id="searchText" name="searchText"
+         th:value="${searchText}">
+  <button type="submit">Compare Vehicles</button>
+</form>
+
+<p th:if="${error}" th:text="${error}"></p>
+<p th:if="${message}" th:text="${message}"></p>
+
+<div th:if="${vehicles != null}">
+  <h2>Comparison Results</h2>
+
+  <p th:if="${#lists.isEmpty(vehicles)}">
+    No matching vehicles found.
+  </p>
+
+  <table th:unless="${#lists.isEmpty(vehicles)}">
+    <thead>
+    <tr>
+      <th>Vehicle</th>
+      <th>Total Estimated Cost</th>
+      <th>Market Value</th>
+      <th>Potential Difference</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="vehicle : ${vehicles}">
+      <td th:text="${vehicle[1] + ' ' + vehicle[2] + ' ' + vehicle[3]}"></td>
+      <td th:text="${vehicle[8]}"></td>
+      <td th:text="${vehicle[9]}"></td>
+      <td th:text="${vehicle[10]}"></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h2>Cost Comparison Chart</h2>
+
+  <div class="chart-legend">
+    <span>
+        <span class="legend-color total-cost"></span>
+        Total Estimated Cost
+    </span>
+
+    <span>
+        <span class="legend-color market-value"></span>
+        Market Value
+    </span>
+  </div>
+
+  <div class="chart">
+
+    <div class="chart-axis">
+
+        <span class="axis-label"
+              th:each="tick : ${#numbers.sequence(0, 4)}"
+              th:style="${'bottom: ' + (tick * 25) + '%'}"
+              th:text="${'$' + #numbers.formatDecimal(chartMax * tick / 4.0, 1, 'COMMA', 0, 'POINT')}">
+        </span>
+
+    </div>
+
+    <div class="chart-plot">
+
+      <div class="chart-row" th:each="vehicle : ${vehicles}">
+
+        <div class="chart-bars">
+
+          <div class="bar total-cost"
+               th:style="${'height: ' + (T(java.lang.Double).parseDouble(vehicle[8]) / chartMax * 100) + '%'}"
+               th:title="${'Total Estimated Cost: $' + vehicle[8]}">
+          </div>
+
+          <div class="bar market-value"
+               th:style="${'height: ' + (T(java.lang.Double).parseDouble(vehicle[9]) / chartMax * 100) + '%'}"
+               th:title="${'Market Value: $' + vehicle[9]}">
+          </div>
+
+        </div>
+
+        <h3 th:text="${vehicle[1] + ' ' + vehicle[2] + ' ' + vehicle[3]}"></h3>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <p style="text-align: center; font-weight: bold;">
+    Vehicles
+  </p>
+
+
+
+
+</div>
+
+</body>
+</html>

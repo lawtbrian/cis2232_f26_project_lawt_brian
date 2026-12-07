@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+    Project: Auto Track - Vehicle Cost & Maintenance Manager
+    Course: CIS-2232
+    Sprint: 3 Correction
+    File: index.html
+    Author: Brian Lawt
+    Date: December 3, 2026
+
+    Purpose:
+    Provides the main homepage for Auto Track.
+-->
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Auto Track - Home</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        h1, h2 {
+            color: #142d4e;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #142d4e;
+            color: white;
+            padding: 10px 15px;
+            margin: 5px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .button:hover {
+            background-color: #24476e;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<main>
+
+    <h1>Welcome to Auto Track</h1>
+
+    <p>Vehicle Cost &amp; Maintenance Manager</p>
+
+    <div class="card">
+
+        <h2>Vehicle Management</h2>
+
+        <p>
+            Add, view, edit and delete vehicle records.
+            Calculate estimated vehicle costs and
+            compare them against market values.
+        </p>
+
+        <a class="button" th:href="@{/vehicles}">
+            View Vehicle List
+        </a>
+
+        <a class="button" th:href="@{/vehicles/add}">
+            Add Vehicle
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Vehicle Reports</h2>
+
+        <p>
+            Generate vehicle search reports and compare
+            estimated vehicle costs with market values.
+        </p>
+
+        <a class="button" th:href="@{/report}">
+            View Reports
+        </a>
+
+        <a class="button" th:href="@{/reports/search}">
+            Vehicle Search Report
+        </a>
+
+        <a class="button" th:href="@{/reports/comparison}">
+            Vehicle Cost Comparison
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

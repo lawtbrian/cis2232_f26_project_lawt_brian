@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<!--
+    Project: Auto Track - Vehicle Cost & Maintenance Manager
+    Course: CIS-2232
+    Assignment: 4 - External API Integration
+    File: navHeader.html
+    Author: Brian Lawt
+    Date: December 7, 2026
+
+    Purpose:
+    Provides navigation to vehicle management,
+    vehicle reporting and external vehicle recall
+    lookup functionality.
+-->
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<nav th:fragment="navbar"
+     class="navbar nav"
+     role="navigation"
+     aria-label="Main navigation"
+     style="background-color: #142d4e;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px;">
+
+    <a th:href="@{/}" style="color: white;">
+        Home
+    </a>
+
+    <a th:href="@{/vehicles}" style="color: white;">
+        Vehicle List
+    </a>
+
+    <a th:href="@{/vehicles/add}" style="color: white;">
+        Add Vehicle
+    </a>
+
+    <a th:href="@{/report}" style="color: white;">
+        Reports
+    </a>
+
+    <a th:href="@{/reports/search}" style="color: white;">
+        Vehicle Search Report
+    </a>
+
+    <a th:href="@{/reports/comparison}" style="color: white;">
+        Vehicle Cost Comparison
+    </a>
+
+    <!-- Assignment 4 - External NHTSA API -->
+    <a th:href="@{/recalls}" style="color: white;">
+        Vehicle Recalls
+    </a>
+
+</nav>
+
+</body>
+</html>
