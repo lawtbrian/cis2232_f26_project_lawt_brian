@@ -1,0 +1,12 @@
+# IntelliJ IDEA files
+.idea/
+*.iml
+
+# Maven generated build files
+target/
+
+# Compiled Java files
+*.class
+
+# Log files
+*.log

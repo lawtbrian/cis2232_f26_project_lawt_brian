@@ -7,6 +7,10 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Scanner;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+
 /**
  * Utility class to make a network connection
  * @author BJM
@@ -71,4 +75,84 @@ public class CisUtilityNetwork {
 
     }
 
+    /**
+     * Connects to an external API while preserving HTTP
+     * response codes for improved exception handling.
+     *
+     * @param urlString URL of the external API
+     * @return JSON response from the API
+     * @author Brian Lawt
+     * @since 20261207
+     * Course: CIS-2232
+     * Assignment 4 - External API Integration
+     */
+    public static String connectToApiWithStatus(String urlString) {
+
+        HttpURLConnection conn = null;
+
+        try {
+            logger.info("Attempting to connect to: " + urlString);
+
+            URL url = new URL(urlString);
+
+            conn = (HttpURLConnection) url.openConnection();
+
+            conn.setRequestMethod("GET");
+            conn.setConnectTimeout(30000);
+            conn.setReadTimeout(60000);
+            conn.setRequestProperty("Accept", "application/json");
+
+            int responseCode = conn.getResponseCode();
+
+            // Preserve unsuccessful HTTP response codes
+            if (responseCode != 200) {
+                throw new ApiResponseException(responseCode);
+            }
+
+            // Read the response from the existing connection
+            try (InputStream input = conn.getInputStream()) {
+
+                return new String(
+                        input.readAllBytes(),
+                        StandardCharsets.UTF_8);
+            }
+
+        } catch (IOException e) {
+
+            logger.error("API connection failed", e);
+
+            throw new IllegalStateException(
+                    "Unable to connect to the external API.", e);
+
+        } finally {
+
+            if (conn != null) {
+                conn.disconnect();
+            }
+        }
+    }
+
+    /**
+     * Stores the HTTP response code returned by an external API.
+     *
+     * @author Brian Lawt
+     * @since 20261207
+     */
+    public static class ApiResponseException
+            extends IllegalStateException {
+
+        private final int statusCode;
+
+        public ApiResponseException(int statusCode) {
+            super("HttpResponseCode: " + statusCode);
+            this.statusCode = statusCode;
+        }
+
+        public int getStatusCode() {
+            return statusCode;
+        }
+    }
+
+
 }
+

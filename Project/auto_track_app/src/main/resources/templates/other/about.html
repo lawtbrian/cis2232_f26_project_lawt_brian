@@ -1,29 +1,325 @@
-<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="fragments/head :: head">
-        <title id="pageTitle" th:text="#{application.name}">App name</title>
-    </head>
-    <body>
-    <nav th:replace="fragments/navHeader :: navbar"></nav>
-    <div class="container has-text-centered">
-        <h2 class="title is-2" th:text="#{about}"></h2>
-        <table class="wbb centered">
-            <tr class="centered2">
+<!DOCTYPE html>
+<!--
+    Project: Auto Track - Vehicle Cost & Maintenance Manager
+    Course: CIS-2232
+    Sprint: 5 - Project Review and Testing
+    File: about.html
+    Author: Brian Lawt
+    Date: December 13, 2026
+
+    Purpose:
+    Displays information about the Auto Track application,
+    project team, course, and application functionality.
+
+    Updated from the original BJM application template.
+-->
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Auto Track - About</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background-color: #142d4e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        main h1, main h2 {
+            color: #142d4e;
+        }
+
+        main h1 {
+            margin-top: 0;
+        }
+
+        .description {
+            color: #333;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            border-bottom: 2px solid #e1e5eb;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #142d4e;
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f4f6f9;
+        }
+
+        .feature-list {
+            padding-left: 25px;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .feature-list li {
+            margin-bottom: 8px;
+        }
+
+        .actions {
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #142d4e;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .button:hover {
+            background-color: #23476f;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<header>
+    <h1>Auto Track</h1>
+    <p>Vehicle Cost &amp; Maintenance Manager</p>
+</header>
+
+<main>
+
+    <h1>About Auto Track</h1>
+
+    <!-- Application Description -->
+    <p class="description">
+        Auto Track is a vehicle management application designed
+        to help users evaluate vehicle information, estimate
+        purchasing costs, and compare total estimated costs
+        against market values.
+    </p>
+
+    <p class="description">
+        The application provides vehicle record management,
+        financial calculations, reporting tools, web services,
+        and external vehicle recall information to support
+        informed vehicle purchasing decisions.
+    </p>
+
+    <!-- Project Information -->
+    <h2 class="section-title">Project Information</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Information</th>
+                <th>Details</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr>
+                <td>Project Name</td>
+                <td>Auto Track</td>
+            </tr>
+
+            <tr>
+                <td>Course</td>
+                <td>CIS-2232</td>
+            </tr>
+
+            <tr>
+                <td>Development Approach</td>
+                <td>Agile / Sprint-based Development</td>
+            </tr>
+
+            <tr>
+                <td>Instructor</td>
+                <td>BJ MacLean</td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Project Team -->
+    <h2 class="section-title">Project Team</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+            <tr>
                 <th>Member Name</th>
-                <th>&nbsp;&nbsp;</th>
                 <th>Role</th>
             </tr>
+            </thead>
+
+            <tbody>
+
             <tr>
-                <td>BJ MacLean</td>
-                <td>&nbsp;&nbsp;</td>
-                <td>Business Representative</td>
+                <td>Prabin</td>
+                <td>Business Representative (BA)</td>
             </tr>
+
             <tr>
-                <td>BJ MacLean</td>
-                <td>&nbsp;&nbsp;</td>
-                <td>Lead Developer</td>
+                <td>Brian Lawt</td>
+                <td>Lead Developer (DEV)</td>
             </tr>
+
+            <tr>
+                <td>Harry</td>
+                <td>Quality Assurance (QA)</td>
+            </tr>
+
+            </tbody>
+
         </table>
+
     </div>
-    </body>
-    <footer th:replace="fragments/footer :: footer"></footer>
+
+    <!-- Application Features -->
+    <h2 class="section-title">Application Features</h2>
+
+    <ul class="feature-list">
+
+        <li>
+            Vehicle record management, including adding,
+            viewing, updating, and deleting records.
+        </li>
+
+        <li>
+            Vehicle searching by make or model.
+        </li>
+
+        <li>
+            Total estimated vehicle cost and potential
+            difference calculations.
+        </li>
+
+        <li>
+            Vehicle search reports and text file exports.
+        </li>
+
+        <li>
+            Vehicle cost comparison charts.
+        </li>
+
+        <li>
+            REST API services with Swagger documentation.
+        </li>
+
+        <li>
+            GraphQL queries and mutations.
+        </li>
+
+        <li>
+            Secured REST endpoint using OAuth 2.0
+            and JWT authentication.
+        </li>
+
+        <li>
+            External NHTSA vehicle recall API integration.
+        </li>
+
+        <li>
+            Input validation, custom business validation,
+            and automated unit testing.
+        </li>
+
+    </ul>
+
+    <!-- Technologies Used -->
+    <h2 class="section-title">Technologies Used</h2>
+
+    <ul class="feature-list">
+
+        <li>Java</li>
+        <li>Spring Boot and Spring MVC</li>
+        <li>Spring Data JPA and Hibernate</li>
+        <li>MySQL and JDBC</li>
+        <li>Thymeleaf, HTML, and CSS</li>
+        <li>REST, JSON, and GraphQL</li>
+        <li>Spring Security and OAuth 2.0</li>
+        <li>Swagger and Postman</li>
+        <li>JUnit and Mockito</li>
+        <li>Maven and GitHub</li>
+
+    </ul>
+
+    <!-- Navigation -->
+    <div class="actions">
+
+        <a class="button" th:href="@{/}">
+            Back to Home
+        </a>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+
 </html>
