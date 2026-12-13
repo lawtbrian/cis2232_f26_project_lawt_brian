@@ -1,19 +1,21 @@
 /*
  * Project: Auto Track - Vehicle Cost & Maintenance Manager
  * Course: CIS-2232
- * Sprint: 4 - Web Service API
+ * Sprint: 5 - Project Review and Testing
  * File: VehicleGraphQLController.java
  * Author: Brian Lawt
- * Date: December 3, 2026
+ * Date: December 13, 2026
  *
  * Purpose:
  * Provides GraphQL queries and mutations for retrieving
  * and creating vehicle records using Spring Data JPA.
- * Reuses existing vehicle validation and calculations.
+ * Enforces Jakarta validation and custom business rules
+ * while reusing existing vehicle calculations.
  */
 
 package ca.hccis.squash.graphql;
 
+import ca.hccis.squash.bo.VehicleValidationBO;
 import ca.hccis.squash.jpa.entity.Vehicle;
 import ca.hccis.squash.repositories.VehicleRepository;
 import jakarta.validation.Validator;
@@ -32,12 +34,25 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * GraphQL controller responsible for retrieving and creating
+ * vehicle records while enforcing validation and business rules.
+ *
+ * @author Brian Lawt
+ * @since 2026-12-03
+ */
 @Controller
 public class VehicleGraphQLController {
 
     private final VehicleRepository repo;
     private final Validator validator;
 
+    /**
+     * Constructs the vehicle GraphQL controller.
+     *
+     * @param repo Repository used to access vehicle records
+     * @param validator Validator used to check vehicle information
+     */
     public VehicleGraphQLController(
             VehicleRepository repo,
             Validator validator) {
@@ -48,6 +63,8 @@ public class VehicleGraphQLController {
 
     /**
      * Retrieves all vehicles from the database.
+     *
+     * @return A list of all vehicle records
      */
     @QueryMapping
     public List<Vehicle> vehicles() {
@@ -57,6 +74,9 @@ public class VehicleGraphQLController {
 
     /**
      * Retrieves an individual vehicle by ID.
+     *
+     * @param id Unique identifier of the vehicle
+     * @return The matching vehicle or null if not found
      */
     @QueryMapping
     public Vehicle vehicleById(@Argument("id") Integer id) {
@@ -65,7 +85,13 @@ public class VehicleGraphQLController {
     }
 
     /**
-     * Validates and creates a new vehicle.
+     * Validates and creates a new vehicle using Jakarta
+     * validation and custom business validation.
+     *
+     * @param vehicle Vehicle containing the submitted information
+     * @return The newly saved vehicle
+     * @throws IllegalArgumentException If the vehicle information
+     *         violates standard validation or a business rule
      */
     @MutationMapping
     public Vehicle createVehicle(
@@ -77,6 +103,7 @@ public class VehicleGraphQLController {
             vehicle.setAccidentClaimAmount(0.0);
         }
 
+        // Apply standard Jakarta validation.
         Set<ConstraintViolation<Vehicle>> violations =
                 validator.validate(vehicle);
 
@@ -90,12 +117,24 @@ public class VehicleGraphQLController {
             throw new IllegalArgumentException(errors);
         }
 
+        // Apply custom business validation.
+        String yearError = VehicleValidationBO
+                .validateModelYear(vehicle.getYear());
+
+        if (yearError != null) {
+            throw new IllegalArgumentException(yearError);
+        }
+
         return repo.save(vehicle);
     }
 
     /**
      * Converts invalid vehicle input into a readable
      * GraphQL error response.
+     *
+     * @param exception Exception containing the validation message
+     * @param environment Current GraphQL data fetching environment
+     * @return A GraphQL error containing the validation message
      */
     @GraphQlExceptionHandler
     public GraphQLError handleValidationError(

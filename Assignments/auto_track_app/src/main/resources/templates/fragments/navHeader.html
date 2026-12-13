@@ -1,17 +1,19 @@
-
 <!DOCTYPE html>
 <!--
     Project: Auto Track - Vehicle Cost & Maintenance Manager
     Course: CIS-2232
-    Assignment: 4 - External API Integration
+    Sprint: 5 - Project Review and Testing
     File: navHeader.html
     Author: Brian Lawt
-    Date: December 7, 2026
+    Date: December 13, 2026
 
     Purpose:
-    Provides navigation to vehicle management,
-    vehicle reporting and external vehicle recall
-    lookup functionality.
+    Provides shared navigation to vehicle management,
+    vehicle reporting, external vehicle recall lookup,
+    and project information.
+
+    Previously updated for Assignment 4 -
+    External API Integration.
 -->
 
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
@@ -55,6 +57,11 @@
     <!-- Assignment 4 - External NHTSA API -->
     <a th:href="@{/recalls}" style="color: white;">
         Vehicle Recalls
+    </a>
+
+    <!-- Project information -->
+    <a th:href="@{/about}" style="color: white;">
+        About
     </a>
 
 </nav>

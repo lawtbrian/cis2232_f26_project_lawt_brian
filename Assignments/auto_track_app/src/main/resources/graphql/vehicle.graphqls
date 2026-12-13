@@ -40,11 +40,11 @@ input VehicleInput {
     otherCosts: Float!
 }
 
-extend type Query {
+type Query {
     vehicles: [Vehicle!]!
     vehicleById(id: Int!): Vehicle
 }
 
-extend type Mutation {
+type Mutation {
     createVehicle(input: VehicleInput!): Vehicle!
 }
